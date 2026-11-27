@@ -14,8 +14,8 @@
 | Casos de teste manuais | 30 | 30 | 26 | 4 |
 | Sessões exploratórias | 3 | 3 | — | 6 bugs encontrados |
 | Automação de API (Mocha) | 15 | 15 | 15 | 0 |
-| Automação Web (Cypress) | 4 | _preencher_ | _preencher_ | _preencher_ |
-| Performance (K6) | 1 | _preencher_ | _preencher_ | _preencher_ |
+| Automação Web (Cypress) | 4 | 4 | 4 | 0 |
+| Performance (K6) | 1 | 1 | 1 | 0 |
 
 **Bugs encontrados:** 6 (0 críticos, 0 altos, 2 médios, 4 baixos) — detalhes em [05-bugs.md](05-bugs.md).
 
@@ -62,9 +62,34 @@
   15 passing (2s)
 ```
 
-**Web — `npm run cy:run`:** _cole aqui o resumo do Cypress (quantos passaram, tempo total)._
+Executados no GitHub Actions (workflow *Testes automatizados*, execução #2), a cada push na branch `main`.
 
-**Performance — `k6 run performance/abertura-chamados.js`:** _cole aqui as linhas `http_req_duration` (p95) e `http_req_failed` e diga se os thresholds passaram (✓) ou falharam (✗)._
+**Web — `npm run cy:run`** (Cypress 13.17, Electron headless)
+
+```
+  Central de Chamados - Web
+    ✓ CT-WEB-01 deve fazer login e ver os próprios chamados (774ms)
+    ✓ CT-WEB-02 deve exibir erro com senha inválida (661ms)
+    ✓ CT-WEB-03 deve abrir um chamado pela tela (1849ms)
+    ✓ CT-WEB-04 atendente deve assumir e resolver um chamado (1364ms)
+
+  4 passing (5s)
+```
+
+**Performance — `k6 run performance/abertura-chamados.js`** (10 usuários virtuais, 40 s)
+
+```
+  THRESHOLDS
+    http_req_duration  ✓ 'p(95)<500' p(95)=15.46ms
+    http_req_failed    ✓ 'rate<0.01' rate=0.00%
+
+  checks_succeeded...: 100.00% 915 out of 915
+  http_req_duration..: avg=7.89ms med=8.53ms max=21.16ms p(90)=15.23ms p(95)=15.46ms
+  http_req_failed....: 0.00%  0 out of 610
+  http_reqs..........: 610    14.99/s
+```
+
+Os dois critérios de aceite do plano de testes foram atendidos com folga: o p95 ficou em 15 ms (meta: 500 ms) e não houve erros.
 
 ## 4. Análise e recomendações
 
@@ -73,4 +98,6 @@
   1. Aplicar `trim()` em todos os campos de texto antes de validar (corrige BUG-01 e BUG-02).
   2. Tratar respostas 401 no front-end, limpando a sessão e voltando para o login (BUG-04).
   3. Validar `status` obrigatório e IDs inteiros antes das regras de negócio (BUG-03, BUG-06).
+- **Performance:** com 10 usuários simultâneos, login e listagem respondem em menos de 25 ms. Ponto de atenção: como o banco é em memória, esse resultado não representa um banco de dados real.
+- **Observação de ambiente:** o Cypress não pôde ser instalado na máquina local (o antivírus corporativo travou a extração), por isso a automação web e de performance roda no GitHub Actions.
 - **Risco residual:** baixo para as funcionalidades principais; nenhum bug impede o uso.
