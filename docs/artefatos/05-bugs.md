@@ -13,9 +13,9 @@ Ambiente de todos os bugs: aplicação local (`npm start`), Node.js 22, Chrome, 
 
 ---
 
-## BUG-01 — Cadastro aceita nome composto apenas por espaços
+## BUG-01 - Cadastro aceita nome composto apenas por espaços
 
-- **Regra:** RN01 — nome obrigatório, de 2 a 100 caracteres
+- **Regra:** RN01 - nome obrigatório, de 2 a 100 caracteres
 - **Caso de teste:** CT03
 - **Severidade:** Média · **Prioridade:** Alta
 
@@ -28,7 +28,7 @@ Ambiente de todos os bugs: aplicação local (`npm start`), Node.js 22, Chrome, 
 
 **Resultado esperado:** 400 "Nome é obrigatório e deve ter entre 2 e 100 caracteres".
 
-**Resultado obtido:** 201 — usuário criado com nome em branco. No site, o cabeçalho mostra apenas "(cliente)".
+**Resultado obtido:** 201 - usuário criado com nome em branco. No site, o cabeçalho mostra apenas "(cliente)".
 
 **Evidência:**
 ```
@@ -39,20 +39,20 @@ Ambiente de todos os bugs: aplicação local (`npm start`), Node.js 22, Chrome, 
 
 ---
 
-## BUG-02 — Cadastro aceita senha composta apenas por espaços
+## BUG-02 - Cadastro aceita senha composta apenas por espaços
 
 - **Regra:** RN01 · **Caso de teste:** Charter 01
 - **Severidade:** Baixa · **Prioridade:** Média
 
 **Passos:** `POST /api/usuarios` com `{ "nome": "Xx", "email": "x2@email.com", "senha": "      " }` (6 espaços).
 
-**Esperado:** 400 — senha sem nenhum caractere visível não deveria ser aceita.
+**Esperado:** 400 - senha sem nenhum caractere visível não deveria ser aceita.
 
-**Obtido:** 201 — usuário criado.
+**Obtido:** 201 - usuário criado.
 
 ---
 
-## BUG-03 — Alterar status sem o campo `status` retorna mensagem com "undefined"
+## BUG-03 - Alterar status sem o campo `status` retorna mensagem com "undefined"
 
 - **Regra:** RN06 · **Caso de teste:** CT25
 - **Severidade:** Baixa · **Prioridade:** Baixa
@@ -64,11 +64,11 @@ Ambiente de todos os bugs: aplicação local (`npm start`), Node.js 22, Chrome, 
 
 **Esperado:** 400 com mensagem clara, ex.: "O campo status é obrigatório".
 
-**Obtido:** 422 `Não é permitido mudar de "Aberto" para "undefined"` — código HTTP inadequado (é erro de validação, não de regra) e mensagem com termo técnico.
+**Obtido:** 422 `Não é permitido mudar de "Aberto" para "undefined"` - código HTTP inadequado (é erro de validação, não de regra) e mensagem com termo técnico.
 
 ---
 
-## BUG-04 — Site mantém usuário "logado" após reinício do servidor
+## BUG-04 - Site mantém usuário "logado" após reinício do servidor
 
 - **Caso de teste:** CT30 · Charter 03
 - **Severidade:** Média · **Prioridade:** Média
@@ -89,7 +89,7 @@ Ambiente de todos os bugs: aplicação local (`npm start`), Node.js 22, Chrome, 
 
 ---
 
-## BUG-05 — Chamado reaberto continua exibindo a solução anterior
+## BUG-05 - Chamado reaberto continua exibindo a solução anterior
 
 - **Regra:** RN06 · **Caso de teste:** CT23
 - **Severidade:** Baixa · **Prioridade:** Média
@@ -106,7 +106,7 @@ Ambiente de todos os bugs: aplicação local (`npm start`), Node.js 22, Chrome, 
 
 ---
 
-## BUG-06 — ID não inteiro é aceito na consulta de chamado
+## BUG-06 - ID não inteiro é aceito na consulta de chamado
 
 - **Caso de teste:** Charter 02
 - **Severidade:** Baixa · **Prioridade:** Baixa

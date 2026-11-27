@@ -1,11 +1,11 @@
-# Plano de Testes — Central de Chamados
+# Plano de Testes - Central de Chamados
 
 | Item | Descrição |
 |---|---|
 | Projeto | Central de Chamados (API REST + Web) |
 | Responsável | Beatriz Silva |
 | Versão do plano | 1.0 |
-| Período | _preencha: data de início_ a _data de fim_ |
+| Período de execução | 27/11/2026 |
 
 ## 1. Objetivo
 
@@ -23,7 +23,7 @@ Verificar se a Central de Chamados atende às 9 regras de negócio descritas no 
 **Fora do escopo**
 
 - Testes em dispositivos móveis e compatibilidade com navegadores além do Chrome.
-- Segurança aprofundada (pentest) — apenas verificações básicas de autorização (RN07/RN08).
+- Segurança aprofundada (pentest) - apenas verificações básicas de autorização (RN07/RN08).
 - Persistência real: o banco é em memória por definição do projeto.
 
 ## 3. Estratégia e técnicas
@@ -69,9 +69,11 @@ Verificar se a Central de Chamados atende às 9 regras de negócio descritas no 
 
 Plano de testes, casos de teste, test charters, relatório de execução, relatório de bugs (arquivo + Issues do GitHub), scripts automatizados e relatório do K6.
 
-## 7. Cronograma
+## 7. Esforço estimado por atividade
 
-| Atividade | Estimativa |
+Estimativa de esforço para um ciclo completo de testes desta aplicação (referência para planejamento de próximos ciclos).
+
+| Atividade | Esforço estimado |
 |---|---|
 | Criação da aplicação | 1 dia |
 | Planejamento e casos de teste | 0,5 dia |

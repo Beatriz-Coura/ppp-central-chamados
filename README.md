@@ -1,6 +1,6 @@
-# Central de Chamados — Projeto de Portfólio Pessoal
+# Central de Chamados - Projeto de Portfólio Pessoal
 
-Aplicação de **help desk** (API REST + site web) criada para praticar testes de software na Mentoria do Júlio de Lima. A aplicação foi gerada com apoio de IA; **o foco do projeto são os testes** — planejamento, execução, reporte de bugs e automação.
+Aplicação de **help desk** (API REST + site web) criada para praticar testes de software na Mentoria do Júlio de Lima. A aplicação foi gerada com apoio de IA; **o foco do projeto são os testes** - planejamento, execução, reporte de bugs e automação.
 
 ## O que a aplicação faz
 

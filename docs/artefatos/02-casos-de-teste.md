@@ -1,4 +1,4 @@
-# Casos de Teste — Central de Chamados
+# Casos de Teste - Central de Chamados
 
 Legenda das técnicas: **PE** = partição de equivalência · **VL** = valor limite · **TD** = tabela de decisão · **TE** = transição de estados · **ER** = erro/suposição de erro
 
@@ -10,7 +10,7 @@ Pré-condição geral: aplicação rodando com a massa inicial (`POST /api/reset
 |---|---|---|---|---|---|
 | CT01 | Cadastro com dados válidos | PE | Nome "Maria Teste", e-mail maria@email.com, senha 123456 | 201, perfil `cliente` | Alta |
 | CT02 | Nome com 1 caractere | VL | Nome "A" | 400 "Nome é obrigatório…" | Média |
-| CT03 | Nome só com espaços | ER | Nome "&nbsp;&nbsp;&nbsp;" | 400 — nome vazio não pode ser aceito | Média |
+| CT03 | Nome só com espaços | ER | Nome "&nbsp;&nbsp;&nbsp;" | 400 - nome vazio não pode ser aceito | Média |
 | CT04 | E-mail já cadastrado com letras maiúsculas | PE | E-mail ANA@email.com | 409 "E-mail já cadastrado" | Alta |
 | CT05 | Senha com 5 caracteres | VL | Senha 12345 | 400 | Alta |
 | CT06 | Senha com 6 caracteres | VL | Senha 123456 | 201 | Alta |
@@ -30,7 +30,7 @@ Pré-condição geral: aplicação rodando com a massa inicial (`POST /api/reset
 |---|---|---|---|---|---|
 | CT11 | Título com 4 caracteres | VL | Título "Abcd" | 400 | Média |
 | CT12 | Título com 5 caracteres | VL | Título "Abcde" | 201 | Média |
-| CT13 | Título com 101 / descrição com 1001 caracteres | VL | — | 400 | Baixa |
+| CT13 | Título com 101 / descrição com 1001 caracteres | VL | - | 400 | Baixa |
 | CT14 | Categoria fora da lista | PE | Categoria "RH" | 400 | Média |
 | CT15 | SLA por prioridade | PE | Abrir com Alta, Média e Baixa | Prazo = criação + 4h / 24h / 72h | Alta |
 | CT16 | 4º chamado ativo | VL | Logar como Ana (2 ativos), abrir 2 chamados | 3º: 201 · 4º: 422 "Limite de 3 chamados ativos" | Alta |
@@ -74,7 +74,7 @@ Tabela de decisão (quem pode fazer cada transição):
 | CT27 | Cliente acessa chamado de outro | PE | Ana faz GET `/chamados/3` | 404 | Alta |
 | CT28 | Atendente lista todos com filtro | PE | Carla filtra por status | Lista de todos os clientes filtrada | Média |
 
-## Web — sessão
+## Web - sessão
 
 | ID | Título | Técnica | Passos / dados | Resultado esperado | Prioridade |
 |---|---|---|---|---|---|

@@ -1,10 +1,10 @@
-# Test Charters — Testes Exploratórios
+# Test Charters - Testes Exploratórios
 
 Formato: *Explorar* (alvo) *com* (recursos) *para descobrir* (informação). Sessões de 30 minutos.
 
 ---
 
-## Charter 01 — Entradas inválidas no cadastro
+## Charter 01 - Entradas inválidas no cadastro
 
 | Campo | Conteúdo |
 |---|---|
@@ -24,7 +24,7 @@ Formato: *Explorar* (alvo) *com* (recursos) *para descobrir* (informação). Ses
 
 ---
 
-## Charter 02 — Fluxo de status e permissões
+## Charter 02 - Fluxo de status e permissões
 
 | Campo | Conteúdo |
 |---|---|
@@ -43,7 +43,7 @@ Formato: *Explorar* (alvo) *com* (recursos) *para descobrir* (informação). Ses
 
 ---
 
-## Charter 03 — Sessão no site
+## Charter 03 - Sessão no site
 
 | Campo | Conteúdo |
 |---|---|
