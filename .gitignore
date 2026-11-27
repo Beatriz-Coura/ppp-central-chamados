@@ -1,0 +1,7 @@
+node_modules/
+mochawesome-report/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+.env
+.DS_Store

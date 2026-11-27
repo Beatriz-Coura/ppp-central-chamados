@@ -1,0 +1,166 @@
+openapi: 3.0.3
+info:
+  title: Central de Chamados - API
+  version: 1.0.0
+  description: |
+    API de help desk criada para o Projeto de Portfólio Pessoal.
+    Usuários pré-cadastrados (senha 123456): ana@email.com (cliente), bruno@email.com (cliente), carla@suporte.com (atendente).
+servers:
+  - url: http://localhost:3000/api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Erro:
+      type: object
+      properties:
+        mensagem: { type: string }
+        erros: { type: array, items: { type: string } }
+    Usuario:
+      type: object
+      properties:
+        id: { type: integer }
+        nome: { type: string }
+        email: { type: string }
+        perfil: { type: string, enum: [cliente, atendente] }
+        criadoEm: { type: string, format: date-time }
+    Chamado:
+      type: object
+      properties:
+        id: { type: integer }
+        titulo: { type: string }
+        descricao: { type: string }
+        categoria: { type: string, enum: [Financeiro, Técnico, Comercial] }
+        prioridade: { type: string, enum: [Baixa, Média, Alta] }
+        status: { type: string, enum: [Aberto, Em atendimento, Resolvido, Encerrado] }
+        clienteId: { type: integer }
+        atendenteId: { type: integer, nullable: true }
+        solucao: { type: string, nullable: true }
+        avaliacao: { type: integer, nullable: true }
+        prazoAtendimento: { type: string, format: date-time }
+        criadoEm: { type: string, format: date-time }
+        atualizadoEm: { type: string, format: date-time }
+paths:
+  /usuarios:
+    post:
+      tags: [Usuários]
+      summary: Cadastrar cliente (RN01)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nome, email, senha]
+              properties:
+                nome: { type: string, example: Maria Teste }
+                email: { type: string, example: maria@email.com }
+                senha: { type: string, example: '123456' }
+      responses:
+        '201': { description: Cliente cadastrado, content: { application/json: { schema: { $ref: '#/components/schemas/Usuario' } } } }
+        '400': { description: Dados inválidos, content: { application/json: { schema: { $ref: '#/components/schemas/Erro' } } } }
+        '409': { description: E-mail já cadastrado }
+  /login:
+    post:
+      tags: [Autenticação]
+      summary: Login (RN02 - bloqueio após 3 tentativas)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, senha]
+              properties:
+                email: { type: string, example: ana@email.com }
+                senha: { type: string, example: '123456' }
+      responses:
+        '200':
+          description: Login realizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  usuario: { $ref: '#/components/schemas/Usuario' }
+        '400': { description: Campos obrigatórios ausentes }
+        '401': { description: E-mail ou senha inválidos }
+        '423': { description: Usuário bloqueado temporariamente }
+  /chamados:
+    get:
+      tags: [Chamados]
+      summary: Listar chamados (RN08)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [Aberto, Em atendimento, Resolvido, Encerrado] }
+      responses:
+        '200': { description: Lista, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Chamado' } } } } }
+        '401': { description: Não autenticado }
+    post:
+      tags: [Chamados]
+      summary: Abrir chamado (RN03, RN04, RN05)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [titulo, descricao, categoria, prioridade]
+              properties:
+                titulo: { type: string, example: Erro ao emitir nota }
+                descricao: { type: string, example: Ao clicar em emitir aparece erro 500. }
+                categoria: { type: string, enum: [Financeiro, Técnico, Comercial] }
+                prioridade: { type: string, enum: [Baixa, Média, Alta] }
+      responses:
+        '201': { description: Chamado aberto, content: { application/json: { schema: { $ref: '#/components/schemas/Chamado' } } } }
+        '400': { description: Dados inválidos }
+        '401': { description: Não autenticado }
+        '403': { description: Perfil sem permissão }
+        '422': { description: Limite de 3 chamados ativos atingido }
+  /chamados/{id}:
+    get:
+      tags: [Chamados]
+      summary: Detalhar chamado
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Chamado, content: { application/json: { schema: { $ref: '#/components/schemas/Chamado' } } } }
+        '404': { description: Não encontrado ou sem acesso }
+  /chamados/{id}/status:
+    patch:
+      tags: [Chamados]
+      summary: Alterar status (RN06, RN07, RN09)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [Em atendimento, Resolvido, Encerrado] }
+                solucao: { type: string, description: Obrigatória para Resolvido }
+                avaliacao: { type: integer, minimum: 1, maximum: 5, description: Obrigatória para Encerrado }
+      responses:
+        '200': { description: Status alterado }
+        '400': { description: Solução ou avaliação inválida }
+        '403': { description: Perfil sem permissão }
+        '404': { description: Não encontrado }
+        '422': { description: Transição de status não permitida }
+  /reset:
+    post:
+      tags: [Apoio a testes]
+      summary: Reinicia o banco em memória (indisponível com NODE_ENV=production)
+      responses:
+        '200': { description: Banco reiniciado }

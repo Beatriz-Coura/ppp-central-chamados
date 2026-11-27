@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Chamados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Central de Chamados</h1>
+    <div id="usuario-logado" class="oculto">
+      <span data-cy="nome-usuario"></span>
+      <button data-cy="btn-sair" id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="mensagem" data-cy="mensagem" class="oculto"></div>
+
+    <!-- Login e cadastro -->
+    <section id="tela-acesso">
+      <div class="cartao">
+        <h2>Entrar</h2>
+        <form id="form-login">
+          <label>E-mail <input type="email" id="login-email" data-cy="login-email" required></label>
+          <label>Senha <input type="password" id="login-senha" data-cy="login-senha" required></label>
+          <button type="submit" data-cy="btn-entrar">Entrar</button>
+        </form>
+      </div>
+      <div class="cartao">
+        <h2>Criar conta</h2>
+        <form id="form-cadastro">
+          <label>Nome <input id="cad-nome" data-cy="cad-nome" required></label>
+          <label>E-mail <input type="email" id="cad-email" data-cy="cad-email" required></label>
+          <label>Senha <input type="password" id="cad-senha" data-cy="cad-senha" required></label>
+          <button type="submit" data-cy="btn-cadastrar">Cadastrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Área logada -->
+    <section id="tela-chamados" class="oculto">
+      <div class="cartao" id="novo-chamado">
+        <h2>Abrir chamado</h2>
+        <form id="form-chamado">
+          <label>Título <input id="ch-titulo" data-cy="ch-titulo"></label>
+          <label>Descrição <textarea id="ch-descricao" data-cy="ch-descricao" rows="3"></textarea></label>
+          <label>Categoria
+            <select id="ch-categoria" data-cy="ch-categoria">
+              <option value="">Selecione</option>
+              <option>Financeiro</option><option>Técnico</option><option>Comercial</option>
+            </select>
+          </label>
+          <label>Prioridade
+            <select id="ch-prioridade" data-cy="ch-prioridade">
+              <option value="">Selecione</option>
+              <option>Baixa</option><option>Média</option><option>Alta</option>
+            </select>
+          </label>
+          <button type="submit" data-cy="btn-abrir-chamado">Abrir chamado</button>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Chamados</h2>
+        <label>Filtrar por status
+          <select id="filtro-status" data-cy="filtro-status">
+            <option value="">Todos</option>
+            <option>Aberto</option><option>Em atendimento</option><option>Resolvido</option><option>Encerrado</option>
+          </select>
+        </label>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Título</th><th>Categoria</th><th>Prioridade</th><th>Status</th><th>Prazo</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="lista-chamados" data-cy="lista-chamados"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Projeto de Portfólio Pessoal · <a href="/api-docs">Documentação da API</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
